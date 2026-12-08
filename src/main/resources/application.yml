@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: ticket-escalation
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# 客服值守时段：只在客服在线的工作时间内计时，客户所在时区仅用于展示换算
+agent:
+  data-dir: ./data
+  support-zone: Asia/Shanghai
+  support-open: "09:00"
+  support-close: "18:00"
+  # 客户等待超过该小时数（日历小时）自动关单
+  customer-wait-close-hours: 72
+  # 审批超时提醒阈值（分钟）
+  approval-escalate-minutes: 30
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.ticket: INFO

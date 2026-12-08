@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>工单升级与跨时区等待 · 长任务 Agent 工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">CS</div>
+        <div class="brand-text">
+            <h1>客服工单 SLA 工作台</h1>
+            <p>Ticket Escalation · 跨时区计时 / 自动升级 / 幂等通知</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="slaBadge">客服在线 09:00–18:00 (UTC+8)</span>
+        <span class="pill pill-ok" id="cpBadge">检查点 --</span>
+        <button class="btn primary" id="btnScan">扫描超时</button>
+        <button class="btn ghost" id="btnDemo">生成演示数据</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="panel board-panel">
+        <div class="panel-head">
+            <h2>工单看板</h2>
+            <span class="hint">按状态分列 · 点击卡片查看 SLA 详情</span>
+        </div>
+        <div class="board" id="board"></div>
+    </section>
+
+    <section class="detail-grid" id="detailWrap">
+        <div class="panel detail-main" id="detailMain">
+            <div class="empty big"><div class="empty-icon">◷</div><p>选择上方工单查看 SLA 计时与升级路径</p></div>
+        </div>
+        <div class="detail-side">
+            <div class="panel" id="approvalPanel"></div>
+            <div class="panel" id="timelinePanel"></div>
+        </div>
+    </section>
+
+    <section class="detail-grid">
+        <div class="panel">
+            <div class="panel-head"><h2>检查点（append-only JSONL）</h2></div>
+            <div class="pad" id="checkpointList"></div>
+        </div>
+        <div class="panel">
+            <div class="panel-head"><h2>SLA 政策与审计</h2></div>
+            <div class="pad" id="policyBox"></div>
+        </div>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
